@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 export default function Profile() {
     const navigation = useNavigation();
   return (
-    <SafeAreaView>
+    <SafeAreaView style={styles.safeAreaView}>
       <ScrollView>
              <View style={styles.main}>
                      <View style={styles.image}>
@@ -97,32 +97,42 @@ const styles = StyleSheet.create({
         justifyContent:'space-between'
         },
     detail2:{
-            backgroundColor: 'white',
-                      borderRadius: 12,
-                      marginBottom: 16,
-                      width: '95%',
-                      height:'30%',
-                      shadowColor: '#000',
-                      shadowOffset: { width: 0, height: 2 },
-                      shadowOpacity: 0.1,
-                      shadowRadius: 4,
-                      elevation: 1,
-                      marginLeft:10,
-                      marginRight:10
+    marginLeft:10,
+    marginRight:10,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+    width: '95%',
+    borderRadius: 16,
+    backgroundColor: 'white',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2
+    },
+    shadowOpacity: 5,
+    shadowRadius: 10,
+    elevation: 20,
+    paddingVertical: 16,
             },
     detail1:{
-        backgroundColor: 'white',
-                  borderRadius: 12,
-                  marginBottom: 16,
-                  width: '95%',
-                  height:'25%',
-                  shadowColor: '#000',
-                  shadowOffset: { width: 0, height: 2 },
-                  shadowOpacity: 0.1,
-                  shadowRadius: 4,
-                  elevation: 1,
-                  marginLeft:10,
-                  marginRight:10
+    marginLeft:10,
+    marginRight:10,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+    width: '95%',
+    borderRadius: 16,
+    backgroundColor: 'white',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2
+    },
+    shadowOpacity: 5,
+    shadowRadius: 10,
+    elevation: 20,
+    paddingVertical: 16,
         },
     note1:{
         color:'grey',
@@ -162,7 +172,7 @@ const styles = StyleSheet.create({
         },
     info:{
          alignItems:'center',
-         width:'100%'
+         width:'100%',
         },
     email:{
         color:'grey'
@@ -183,6 +193,9 @@ const styles = StyleSheet.create({
         marginTop:70,
          width:70,
          height:70,
-         marginLeft:'43%'
-        }
+         marginLeft:'43%',
+        },
+    safeAreaView:{
+        backgroundColor:'#f0f4f8',
+        },
     })

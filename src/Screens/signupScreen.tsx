@@ -1,6 +1,8 @@
-import { View, Text, StyleSheet, SafeAreaView, Image, ScrollView,TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, Image, ScrollView,TouchableOpacity,Modal } from 'react-native';
+import {useState} from 'react';
 
 export default function Home() {
+    const [showDescription, setShowDescription] = useState(false);
   return (
     <SafeAreaView style={styles.safeAreaView}>
       <ScrollView contentContainerStyle={styles.scrollView} vertical={true}>
@@ -29,16 +31,48 @@ export default function Home() {
                                                         source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/immobiler.png')}
                                                         />
                                                 </View>
-                                              <Text style={styles.cardTitle}>Tontine Immobilière</Text>
-                                              <Text>Durée : 12 Séance</Text>
-                                              <Text>Date Début : 01-09-2025</Text>
-                                              <Text>Date Début : 01-09-2026</Text>
-                                              <View style={styles.foot}>
-                                                    <Text style={styles.cardAmount}>50.000 Frs</Text>
-                                                    <TouchableOpacity style={styles.Cardbutton}>
-                                                         <Text style={styles.mainButton}>Join Now</Text>
-                                                    </TouchableOpacity>
-                                              </View>
+                                              <TouchableOpacity onPress={() => setShowDescription(true)}>
+                                                  <Text style={styles.cardTitle}>Tontine Immobilière</Text>
+                                                  <Text>Durée : 12 Séance</Text>
+                                                  <Text>Date Début : 01-09-2025</Text>
+                                                  <Text>Date Début : 01-09-2026</Text>
+                                                  <View style={styles.foot}>
+                                                        <Text style={styles.cardAmount}>50.000 Frs</Text>
+                                                        <TouchableOpacity style={styles.Cardbutton}>
+                                                             <Text style={styles.mainButton}>Join Now</Text>
+                                                        </TouchableOpacity>
+                                                  </View>
+                                              </TouchableOpacity>
+                                              <Modal
+                                                 visible = {showDescription}
+                                                 transparent={true}
+                                                 animationType = "slide"
+                                                 onRequestClose = {() => setShowDescription(false)}>
+                                                    <View style={styles.popUp}>
+                                                        <TouchableOpacity onPress={() => setShowDescription(false)}>
+                                                          <View style={styles.logoexit}>
+                                                           <Image style={styles.exit} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/exit.png')}/>
+                                                          </View>
+                                                        </TouchableOpacity>
+                                                        <View style={styles.description}>
+                                                          <Text style={styles.heading}>Description</Text>
+                                                          <Text style={styles.descrip}>
+                                                            Constitution du groupe : 25 personnes (souvent une communauté, une association, ou un groupe de confiance très soudé) se mettent d'accord sur un règlement intérieur.
+
+                                                            Cotisation : Chaque mois, tous les membres versent 50 000 FCFA à un gestionnaire (le "président" de la tontine).
+
+                                                            Distribution - Le "Tirage" : Chaque mois, la cagnotte de 1 250 000 FCFA est remise à un seul bénéficiaire.
+
+                                                            Méthode d'attribution :
+
+                                                            Tirage au sort : Méthode la plus équitable pour un premier cycle. Les noms des membres qui n'ont pas encore touché la cagnotte sont tirés au sort chaque mois.
+
+                                                            Enchères/Prime : Pour déterminer un ordre de priorité. Les membres qui ont un besoin urgent (ex: pour signer un compromis de vente) proposent une prime (ex: 70 000 FCFA). Celui qui offre la prime la plus élevée remporte la cagnotte du mois, mais ne reçoit que 1 250 000 - 70 000 = 1 180 000 FCFA. La prime est partagée entre les autres membres ou reportée.
+                                                          </Text>
+                                                        </View>
+                                                    </View>
+
+                                              </Modal>
                      </View>
 
                                             <View style={styles.card}>
@@ -67,7 +101,7 @@ export default function Home() {
                        <ScrollView horizontal={true}>
                            <View style={styles.caisseCard} >
                                 <View style={styles.card1}>
-                                  <View>
+                                  <View style={styles.img}>
                                      <Image
                                          style={styles.detail}
                                          source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/scolaire.png')}
@@ -127,8 +161,48 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
+    exit:{
+        width:50,
+        height:50,
+        marginLeft:350,
+        marginBottom:20,
+        },
+    description:{
+        marginBottom:40
+        },
+    descrip:{
+        fontSize:17,
+        },
+    heading:{
+         fontSize: 20,
+         fontWeight: 'bold',
+         textAlign: 'center',
+         color: '#2d3748',
+        },
+  popUp:{
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    width:'90%',
+    marginRight:20,
+    marginLeft:20,
+    marginTop:150,
+    marginBottom:120,
+    backgroundColor: 'white',
+    borderRadius: 16,
+    padding: 20,
+    shadowColor: '#000',
+    shadowOffset: {
+    width: 0,
+    height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+      },
   part2:{
-       marginTop:-180
+       marginTop:-200
       },
   info:{
       alignItems:'flex-end',
@@ -145,7 +219,7 @@ const styles = StyleSheet.create({
        marginTop:10
       },
   detail:{
-       width:200,
+       width:250,
        height:120,
        borderRadius:20,
        marginLeft:30,
@@ -155,7 +229,8 @@ const styles = StyleSheet.create({
   tontineCard:{
       flexDirection:'row',
       marginTop:10,
-      paddingRight:50
+      paddingRight:50,
+      gap:20
       },
   CardbuttonC:{
       width:'35%',
@@ -169,9 +244,9 @@ const styles = StyleSheet.create({
       },
   caisseCard:{
        flexDirection:'row',
-       justifyContent:'space-between',
        marginRight:60,
-        marginTop:20
+        marginTop:20,
+        gap:20
   },
   card1:{
       backgroundColor: 'white',

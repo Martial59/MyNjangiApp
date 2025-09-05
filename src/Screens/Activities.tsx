@@ -1,7 +1,12 @@
 import React from 'react';
+import {useNavigation} from '@react-navigation/native';
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity,Alert,TouchableHighlight,Image } from 'react-native';
 
 export default function Activities() {
+
+    const navigation = useNavigation();
+    const act1Name = "One Family";
+
     const sayBonjour = () => {
           Alert.alert('Please', 'Say bonjour');
           return;
@@ -31,13 +36,12 @@ export default function Activities() {
                                 <Image style={styles.cardImg} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/one_family.png')}/>
                                 <View style={styles.detailSubCard}>
                                      <Text style={styles.subText}>One Family</Text>
-                                     <Text></Text>
+                                     <Text style={styles.subsubText}>LeaderShip and Unity</Text>
                                 </View>
                            </View>
-                           <TouchableHighlight onPress={sayBonjour} style={{borderRadius: '50%', backgroundColor: 'black'}}>
-                           <Image style={styles.arrowLogo} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/arrow.png')}/>
-
-                           </TouchableHighlight>
+                           <TouchableOpacity onPress={() => navigation.navigate('Act1', { sharedText : act1Name })}>
+                               <Image style={styles.arrowLogo} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/arrow.png')}/>
+                           </TouchableOpacity>
                         </View>
                      </View>
                      <View >
@@ -46,12 +50,12 @@ export default function Activities() {
                                 <Image style={styles.cardImg} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/saving.png')}/>
                                 <View style={styles.detailSubCard}>
                                      <Text style={styles.subText}>Monthly Saving</Text>
-                                     <Text></Text>
+                                     <Text style={styles.subsubText}>LeaderShip and Unity</Text>
                                 </View>
                            </View>
-                           <TouchableHighlight onPress={sayBonjour}>
+                           <TouchableOpacity onPress={sayBonjour}>
                            <Image style={styles.arrowLogo} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/arrow.png')}/>
-                           </TouchableHighlight>
+                           </TouchableOpacity>
                         </View>
                      </View>
                      <View >
@@ -60,12 +64,12 @@ export default function Activities() {
                                 <Image style={styles.cardImg} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/entrepreneur.png')}/>
                                 <View style={styles.detailSubCard}>
                                      <Text style={styles.subText}>Future Entrepreneur</Text>
-                                     <Text></Text>
+                                     <Text style={styles.subsubText}>LeaderShip and Unity</Text>
                                 </View>
                            </View>
-                           <TouchableHighlight>
+                           <TouchableOpacity onPress={sayBonjour}>
                              <Image style={styles.arrowLogo} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/arrow.png')}/>
-                           </TouchableHighlight>
+                           </TouchableOpacity>
                         </View>
                      </View>
                      <View >
@@ -74,12 +78,12 @@ export default function Activities() {
                                 <Image style={styles.cardImg} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/school_saving.png')}/>
                                 <View style={styles.detailSubCard}>
                                      <Text style={styles.subText}>Back-To-School Saving</Text>
-                                     <Text></Text>
+                                     <Text style={styles.subsubText}>LeaderShip and Unity</Text>
                                 </View>
                            </View>
-                           <TouchableHighlight onPress={sayBonjour}>
+                           <TouchableOpacity onPress={sayBonjour}>
                               <Image style={styles.arrowLogo} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/arrow.png')}/>
-                           </TouchableHighlight>
+                           </TouchableOpacity>
                         </View>
                      </View>
                      <View >
@@ -88,12 +92,12 @@ export default function Activities() {
                                 <Image style={styles.cardImg} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/collegue.png')}/>
                                 <View style={styles.detailSubCard}>
                                      <Text style={styles.subText}>Freindship Zone</Text>
-                                     <Text></Text>
+                                     <Text style={styles.subsubText}>LeaderShip and Unity</Text>
                                 </View>
                            </View>
-                           <TouchableHighlight onPress={sayBonjour}>
+                           <TouchableOpacity onPress={sayBonjour}>
                                <Image style={styles.arrowLogo} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/arrow.png')}/>
-                           </TouchableHighlight>
+                           </TouchableOpacity>
                         </View>
                      </View>
                      <View >
@@ -102,12 +106,12 @@ export default function Activities() {
                                 <Image style={styles.cardImg} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/saving1.png')}/>
                                 <View style={styles.detailSubCard}>
                                      <Text style={styles.subText}>Monthly Saving</Text>
-                                     <Text></Text>
+                                     <Text style={styles.subsubText}>LeaderShip and Unity</Text>
                                 </View>
                            </View>
-                          <TouchableHighlight onPress={sayBonjour}>
+                          <TouchableOpacity onPress={sayBonjour}>
                            <Image style={styles.arrowLogo} source={require('C:/Users/J-STORE/Desktop/MyNjangiApp/arrow.png')}/>
-                          </TouchableHighlight>
+                          </TouchableOpacity>
                         </View>
                      </View>
                   </ScrollView>
@@ -119,11 +123,16 @@ export default function Activities() {
 }
 
 const styles = StyleSheet.create({
+    subsubText:{
+        fontSize:12,
+        color:'grey'
+        },
     subText:{
          fontWeight:'bold',
          fontSize:15
         },
     arrowLogo:{
+
          width:20,
          height:20,
          marginTop:37,
@@ -183,7 +192,7 @@ const styles = StyleSheet.create({
 
         },
     SafeAreaView:{
-          backgroundColor:'#F5E1E1',
+          backgroundColor:'#f0f4f8',
           height:'100%'
         },
 });
